@@ -10,7 +10,7 @@ export async function getAction(
   context: TContext
 ): Promise<void> {
   context.splog.message(
-    'This command is not not yet implemented in Flint :-( \n\nPlease check out the issue on GitHub https://github.com/phaddad/flint/issues'
+    'This command is not not yet implemented in Flint :-( \n\nPlease check out the issue on GitHub https://github.com/sushipaypay/flint/issues'
   );
 }
 

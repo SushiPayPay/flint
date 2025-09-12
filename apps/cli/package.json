@@ -1,11 +1,11 @@
 {
-  "name": "@phaddad/flint",
+  "name": "@sushipaypay/flint",
   "version": "0.2.4",
   "license": "None",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
-  "homepage": "https://github.com/phaddad/flint",
-  "repository": "github:phaddad/flint",
+  "homepage": "https://github.com/sushipaypay/flint",
+  "repository": "github:sushipaypay/flint",
   "dependencies": {
     "@danerwilliams/gti-cli-shared-types": "workspace:*",
     "@withgraphite/graphite-cli-routes": "^0.31.0",
@@ -28,7 +28,7 @@
     ],
     "targets": [
       "node18-macos-x64",
-      "node18-macos-arm64", 
+      "node18-macos-arm64",
       "node18-linux-x64"
     ],
     "outputPath": "pkg"

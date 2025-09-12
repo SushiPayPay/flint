@@ -1,3 +1,3 @@
 #!/bin/bash
 
-npm uninstall --location=global @phaddad/flint
+npm uninstall --location=global @sushipaypay/flint

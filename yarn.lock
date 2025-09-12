@@ -520,9 +520,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@phaddad/flint@workspace:apps/cli":
+"@sindresorhus/is@npm:^4.0.0":
+  version: 4.6.0
+  resolution: "@sindresorhus/is@npm:4.6.0"
+  checksum: 83839f13da2c29d55c97abc3bc2c55b250d33a0447554997a85c539e058e57b8da092da396e252b11ec24a0279a0bed1f537fa26302209327060643e327f81d2
+  languageName: node
+  linkType: hard
+
+"@sushipaypay/flint@workspace:apps/cli":
   version: 0.0.0-use.local
-  resolution: "@phaddad/flint@workspace:apps/cli"
+  resolution: "@sushipaypay/flint@workspace:apps/cli"
   dependencies:
     "@danerwilliams/gti-cli-shared-types": "workspace:*"
     "@types/chai": ^4.3.1
@@ -568,13 +575,6 @@ __metadata:
     gt: dist/src/index.js
   languageName: unknown
   linkType: soft
-
-"@sindresorhus/is@npm:^4.0.0":
-  version: 4.6.0
-  resolution: "@sindresorhus/is@npm:4.6.0"
-  checksum: 83839f13da2c29d55c97abc3bc2c55b250d33a0447554997a85c539e058e57b8da092da396e252b11ec24a0279a0bed1f537fa26302209327060643e327f81d2
-  languageName: node
-  linkType: hard
 
 "@szmarczak/http-timer@npm:^4.0.5":
   version: 4.0.6

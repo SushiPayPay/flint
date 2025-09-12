@@ -27,7 +27,7 @@ void yargs(getYargsInput())
   .commandDir('commands')
   .help()
   .usage(
-    'Flint is a command line tool that makes working with stacked changes fast & intuitive.\n\nhttps://github.com/phaddad/flint'
+    'Flint is a command line tool that makes working with stacked changes fast & intuitive.\n\nhttps://github.com/sushipaypay/flint'
   )
   .options(globalArgumentsOptions)
   .global(Object.keys(globalArgumentsOptions))

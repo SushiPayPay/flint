@@ -1,3 +1,3 @@
 #!/bin/bash
 
-npm i -g @phaddad/flint
+npm i -g @sushipaypay/flint
