@@ -252,7 +252,9 @@ async function getPRUpdateInfo(
     );
 
     try {
-      submitInfo.title = args.branchName;
+      submitInfo.title = `${args.branchName}-${Math.floor(
+        1000 + Math.random() * 9000
+      )}`;
 
       const prInfo = context.engine.getPrInfo(args.branchName);
       if (prInfo === undefined) {

@@ -60,7 +60,7 @@ export async function submitAction(
     .getRelativeStack(context.engine.currentBranchPrecondition, args.scope)
     .filter((branchName) => !context.engine.isTrunk(branchName));
 
-  const branchNames = args.select
+  let branchNames = args.select
     ? await selectBranches(context, allBranchNames)
     : allBranchNames;
 
@@ -68,7 +68,7 @@ export async function submitAction(
     chalk.blueBright(`Validating that this Flint stack is ready to submit...`)
   );
   context.splog.newline();
-  await validateBranchesToSubmit(branchNames, context);
+  branchNames = await validateBranchesToSubmit(branchNames, context);
 
   context.splog.info(
     chalk.blueBright('Preparing to submit PRs for the following branches...')

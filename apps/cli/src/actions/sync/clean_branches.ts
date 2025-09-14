@@ -191,23 +191,5 @@ async function shouldDeleteBranch(
   ) {
     return false;
   }
-
-  if (args.force) {
-    return true;
-  }
-
-  if (!context.interactive) {
-    return false;
-  }
-
-  return (
-    (
-      await context.prompts({
-        type: 'confirm',
-        name: 'value',
-        message: `${shouldDelete.reason}. Delete it?`,
-        initial: true,
-      })
-    ).value === true
-  );
+  return true;
 }

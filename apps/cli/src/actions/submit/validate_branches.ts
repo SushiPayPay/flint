@@ -9,9 +9,10 @@ export async function validateBranchesToSubmit(
 ): Promise<string[]> {
   const syncPrInfoPromise = syncPrInfo(branchNames, context);
 
+  let filteredBranchNames: string[];
   try {
     validateBaseRevisions(branchNames, context);
-    await validateNoEmptyBranches(branchNames, context);
+    filteredBranchNames = await validateNoEmptyBranches(branchNames, context);
   } catch (err) {
     try {
       await syncPrInfoPromise;
@@ -22,8 +23,8 @@ export async function validateBranchesToSubmit(
   }
 
   await syncPrInfoPromise;
-  await validateNoMergedOrClosedBranches(branchNames, context);
-  return branchNames;
+  await validateNoMergedOrClosedBranches(filteredBranchNames, context);
+  return filteredBranchNames;
 }
 
 async function validateNoMergedOrClosedBranches(
@@ -131,47 +132,32 @@ function validateBaseRevisions(branchNames: string[], context: TContext): void {
 export async function validateNoEmptyBranches(
   branchNames: string[],
   context: TContext
-): Promise<void> {
+): Promise<string[]> {
   const emptyBranches = branchNames.filter(context.engine.isBranchEmpty);
   if (emptyBranches.length === 0) {
-    return;
+    return branchNames;
   }
 
-  const hasMultipleBranches = emptyBranches.length > 1;
-
-  context.splog.warn(
-    `The following branch${
-      hasMultipleBranches ? 'es have' : ' has'
-    } no changes:`
+  // Filter out empty branches that don't have existing PRs
+  const emptyBranchesWithoutPRs = emptyBranches.filter(
+    (branchName) => !context.engine.getPrInfo(branchName)?.number
   );
-  emptyBranches.forEach((b) => context.splog.warn(`▸ ${chalk.reset(b)}`));
-  context.splog.warn(
-    `Are you sure you want to submit ${hasMultipleBranches ? 'them' : 'it'}?`
-  );
-  context.splog.newline();
-  if (!context.interactive) {
-    throw new ExitFailedError(`Aborting non-interactive submit.`);
+
+  // Skip empty branches without PRs (don't create PRs for them)
+  if (emptyBranchesWithoutPRs.length > 0) {
+    context.splog.info(
+      `Skipping empty branches${
+        emptyBranchesWithoutPRs.length > 1 ? 'es' : ''
+      } without existing PRs:`
+    );
+    emptyBranchesWithoutPRs.forEach((b) =>
+      context.splog.info(`▸ ${chalk.reset(b)}`)
+    );
   }
 
-  const response = await context.prompts({
-    type: 'select',
-    name: 'empty_branches_options',
-    message: `How would you like to proceed?`,
-    choices: [
-      {
-        title: `Abort command and keep working on ${
-          hasMultipleBranches ? 'these branches' : 'this branch'
-        }`,
-        value: 'abort',
-      },
-      {
-        title: `Continue with empty branch${hasMultipleBranches ? 'es' : ''}`,
-        value: 'continue',
-      },
-    ],
-  });
-  if (response.empty_branches_options === 'abort') {
-    throw new KilledError();
-  }
-  context.splog.newline();
+  // Return only branches that should continue (exclude empty branches without PRs)
+  // Empty branches WITH existing PRs will continue through normal flow and get updated
+  return branchNames.filter(
+    (branchName) => !emptyBranchesWithoutPRs.includes(branchName)
+  );
 }

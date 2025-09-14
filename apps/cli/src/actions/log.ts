@@ -172,10 +172,12 @@ function getStackLines(args: TPrintStackArgs, context: TContext): string[] {
         .slice(0, arrowIndex)
         .split('')
         .map(getLogShortColor)
-        .map((c) => (replaceCircle ? c.replace('◯', '◉') : c))
-        .join('')}${' '.repeat(
-        overallIndent.value * 2 + 3 - arrowIndex
-      )}${getLogShortColor(line.slice(arrowIndex + 1), circleIndex)}`;
+        .map((c) => (replaceCircle ? c.replace('◯', chalk.red('◉')) : c))
+        .join('')}${' '.repeat(overallIndent.value * 2 + 3 - arrowIndex)}${
+        replaceCircle
+          ? chalk.red(line.slice(arrowIndex + 1))
+          : getLogShortColor(line.slice(arrowIndex + 1), circleIndex)
+      }`;
     }
   );
 }
@@ -340,20 +342,18 @@ function getInfoLines(
       showCommitNames: args.reverse ? 'REVERSE' : 'STANDARD',
     },
     context
-  )
-    .map(
-      (line, index) =>
-        `${getPrefix(args.indentLevel)}${
-          index === 0
-            ? isCurrent
-              ? chalk.red('◉')
-              : '◯'
-            : args.noStem
-            ? ' '
-            : '│'
-        } ${line}`
-    )
-    .concat([getPrefix(args.indentLevel) + (args.noStem ? ' ' : '│')]);
+  ).map(
+    (line, index) =>
+      `${getPrefix(args.indentLevel)}${
+        index === 0
+          ? isCurrent
+            ? chalk.red('◉')
+            : '◯'
+          : args.noStem
+          ? ' '
+          : '│'
+      } ${line}`
+  );
 }
 
 function getPrefix(indentLevel: number): string {
