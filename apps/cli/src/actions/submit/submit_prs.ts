@@ -97,7 +97,7 @@ async function submitPrToGithub({
         'view',
         request.head,
         '--json',
-        'headRefName,url,number,baseRefName,body',
+        'headRefName,url,number,baseRefName,body,state',
       ]).toString()
     );
 
@@ -105,6 +105,33 @@ async function submitPrToGithub({
       throw Error(
         `PR head mismatch: ${prInfo.headRefName} !== ${request.head}`
       );
+    }
+
+    if (prInfo.state === 'CLOSED' || prInfo.state === 'MERGED') {
+      const result = execFileSync('gh', [
+        'pr',
+        'create',
+        '--head',
+        request.head,
+        '--base',
+        request.base,
+        '--title',
+        request.title ?? '',
+        '--body',
+        request.body ?? '',
+        ...(request.draft ? ['--draft'] : []),
+      ])
+        .toString()
+        .trim();
+
+      const prNumber = getPrNumberFromUrl(result);
+
+      return {
+        head: request.head,
+        status: 'created',
+        prNumber,
+        prURL: result,
+      };
     }
 
     const prBaseChanged = prInfo.baseRefName !== request.base;

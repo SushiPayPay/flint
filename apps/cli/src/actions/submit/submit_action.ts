@@ -102,6 +102,8 @@ export async function submitAction(
     chalk.blueBright('Pushing to remote and creating/updating PRs...')
   );
 
+  context.engine.pruneRemote();
+
   for (const submissionInfo of submissionInfos) {
     try {
       context.engine.pushBranch(submissionInfo.head, args.forcePush);

@@ -81,7 +81,7 @@ function getCommitLines(
   reverse: boolean,
   context: TContext
 ) {
-  const lines = context.engine
+  const allLines = context.engine
     .getAllCommits(branchName, 'READABLE')
     .map((line) => {
       // Replace " - " with ": " in the commit format
@@ -91,5 +91,12 @@ function getCommitLines(
       return chalk.gray(truncated);
     });
 
-  return reverse ? lines.reverse() : lines;
+  const orderedLines = reverse ? allLines.reverse() : allLines;
+
+  if (orderedLines.length > 3) {
+    const remaining = orderedLines.length - 3;
+    return [...orderedLines.slice(0, 3), chalk.gray(`[${remaining} more]`)];
+  }
+
+  return orderedLines;
 }

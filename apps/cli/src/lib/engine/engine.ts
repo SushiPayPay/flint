@@ -131,6 +131,7 @@ export type TEngine = {
   branchMatchesRemote: (branchName: string) => boolean;
 
   pushBranch: (branchName: string, forcePush: boolean) => void;
+  pruneRemote: () => void;
   pullTrunk: () => 'PULL_DONE' | 'PULL_UNNEEDED' | 'PULL_CONFLICT';
   hardReset: (sha?: string) => void;
   resetTrunkToRemote: () => void;
@@ -911,6 +912,9 @@ export function composeEngine({
     pushBranch: (branchName: string, forcePush: boolean) => {
       assertBranchIsValidAndNotTrunkAndGetMeta(branchName);
       git.pushBranch({ remote, branchName, noVerify, forcePush });
+    },
+    pruneRemote: () => {
+      git.pruneRemote(remote);
     },
     pullTrunk: () => {
       git.pruneRemote(remote);
